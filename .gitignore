@@ -1,0 +1,26 @@
+node_modules/
+*.log
+*.zip
+*.crx
+*.pem
+.env*
+__pycache__/
+*.pyc
+
+# Private runtime artifacts and local environment
+*.har
+*.jsonl
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.xpi
+agent-token
+extension-bridge.json
+sessions/
+browser-profiles/
+recordings/
+.venv/
+.DS_Store
+Thumbs.db

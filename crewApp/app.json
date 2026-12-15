@@ -1,0 +1,86 @@
+{
+  "name": "flow",
+  "displayName": "Flow",
+  "version": "2.2.0",
+  "description": "Flow records workflows inside Crew: screenshots, events, HAR from every browser you use (debug-port browsers and the paired Flow extension), step documents, and AI control of paired browsers.",
+  "author": "Purple Industries",
+  "minCodexCrewVersion": "0.7.0",
+  "tags": [
+    "recording",
+    "automation",
+    "diagnostics",
+    "workflow",
+    "har"
+  ],
+  "defaultEnabled": false,
+  "highlights": [
+    "Native Python backend inside Crew; no separate desktop app needed",
+    "HAR from every browser in use: Chromium over CDP, Firefox over WebDriver BiDi, default profiles through the Flow extension",
+    "Extension bridge on 127.0.0.1:32146: installed Flow extensions in Brave, Chrome, Edge and Firefox pair with Flow",
+    "AI control of paired browsers from Crew chats through Flow's MCP tools (observe, navigate, click, type, tabs, screenshots)",
+    "Interfaces: an agent CLI generated from each flow (HAR and steps), validated by checks and by models",
+    "Step documents: Standard List, Process Map, SIPOC, Current vs Ideal, HAR Network Analysis"
+  ],
+  "useCases": [
+    "Capture workflows with screenshots, system events, and HAR traffic without running a separate desktop app.",
+    "Inspect and rebuild recorded flows into structured standard steps, process maps, or SIPOC diagrams.",
+    "Analyze network requests, dependencies, and timing with integrated HAR capture."
+  ],
+  "configuration": [
+    "Flow runs inside Command Core. Configure the MCP command to use the Python interpreter that can import codex_crew. Runtime data is stored in the platform user data directory."
+  ],
+  "iconPath": "art/icon.svg",
+  "heroImage": "art/hero-light.svg",
+  "heroImageDark": "art/hero-dark.svg",
+  "heroImageDetail": "art/hero-light.svg",
+  "heroImageDetailDark": "art/hero-dark.svg",
+  "ui": {
+    "entry": "index.mjs",
+    "sidebar": {
+      "section": "Apps",
+      "order": 16
+    },
+    "pages": [
+      {
+        "route": "/flow",
+        "label": "Flow",
+        "icon": "Workflow",
+        "iconUrl": "icon.svg"
+      }
+    ]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes"
+    }
+  },
+  "permissions": {
+    "api": [
+      "/api/apps/flow",
+      "/api/apps/flow/*",
+      "/api/chat",
+      "/api/chat/*",
+      "/api/file-read"
+    ],
+    "network": false,
+    "storage": true,
+    "cron": false
+  },
+  "mcpServers": {
+    "flow": {
+      "command": "python",
+      "args": [
+        "backend/mcp_server.py"
+      ],
+      "autoApprove": [
+        "flow_status",
+        "flow_list",
+        "flow_har_summary",
+        "browser_clients"
+      ]
+    }
+  },
+  "skills": [
+    "skills/flow"
+  ]
+}

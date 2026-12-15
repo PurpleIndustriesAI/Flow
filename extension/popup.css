@@ -1,0 +1,57 @@
+/* Flow extension popup theme (dark). Mirrors the desktop UI palette. */
+:root { font-family: system-ui, sans-serif; color-scheme: dark; color: #e6e9f2; background: #0d1017; }
+body { margin: 0; min-width: 360px; background: #0d1017; }
+main { padding: 16px; }
+h1 { font-size: 18px; margin: 0 0 8px; color: #f2f4fa; }
+.status { padding: 8px 10px; border-radius: 8px; background: #161b26; border: 1px solid #262d3d; }
+label { display: grid; gap: 5px; margin: 12px 0; font-size: 12px; font-weight: 600; color: #c6cddd; }
+input[type="text"], input[type="password"], input:not([type]) { padding: 9px; border: 1px solid #333b4e; border-radius: 7px; background: #0f1420; color: #e6e9f2; }
+input[type="text"]:focus, input[type="password"]:focus, input:not([type]):focus { outline: none; border-color: #5b4bff; }
+input[type="checkbox"] { accent-color: #5b4bff; }
+fieldset { border: 1px solid #262d3d; border-radius: 8px; margin: 14px 0; }
+legend { color: #c6cddd; font-size: 12px; font-weight: 700; }
+.privacy-options { padding-top: 4px; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 500; color: #c6cddd; }
+.danger { color: #ff9d94; }
+.warning { font-size: 11px; line-height: 1.4; opacity: .8; color: #a8b0c3; }
+.actions { display: flex; gap: 8px; }
+button { flex: 1; padding: 10px; border: 0; border-radius: 8px; font-weight: 700; background: #5b4bff; color: white; cursor: pointer; }
+button:hover:not(:disabled) { background: #6d5fff; }
+button.secondary { background: #262d3d; color: #d7dcea; }
+button.secondary:hover:not(:disabled) { background: #303949; }
+button:disabled { opacity: .45; cursor: default; }
+.error { margin: 6px 0 0; color: #ff9d94; font-size: 12px; }
+.error:empty { display: none; }
+/* Pairing: full-width primary button + status line below it. */
+#pair { width: 100%; margin-top: 12px; }
+.pair-status { margin: 6px 2px 0; font-size: 11px; color: #a8b0c3; }
+.hidden { display: none !important; }
+#paired-note { color: #9be89b; }
+/* "Advanced" fallback section stays collapsed by default. */
+details { margin: 14px 0; border: 1px solid #262d3d; border-radius: 8px; padding: 8px 10px; }
+summary { cursor: pointer; font-size: 12px; font-weight: 700; color: #c6cddd; }
+details label { margin: 10px 0 4px; }
+
+#pairApproval { display: block; margin: 8px 0; padding: 8px; color: #bcb6ff; text-align: center; border: 1px solid #5b4bff; border-radius: 7px; }
+#pairApproval:focus-visible { outline: 2px solid #a79fff; outline-offset: 2px; }
+
+#crewControlDuration { width: 100%; padding: 9px; margin: 4px 0 10px; border: 1px solid #333b4e; border-radius: 7px; background: #0f1420; color: #e6e9f2; }
+#crewControlDuration:focus-visible, #crewControlGrant:focus-visible, #crewControlRevoke:focus-visible { outline: 2px solid #a79fff; outline-offset: 2px; }
+#crewControlStatus { line-height: 1.5; overflow-wrap: anywhere; }
+
+#crewChat { min-height: 0; }
+#crewChat p { font-size: 13px; line-height: 1.5; }
+#crewChat h2 { font-size: 15px; margin: 0 0 8px; }
+#crewChatOpen { width: 100%; }
+#crewChatAddress { width: 100%; padding: 8px; border: 1px solid #333b4e; border-radius: 7px; background: #0f1420; color: #e6e9f2; }
+#crewChatAddress:focus-visible, #crewChatOpen:focus-visible { outline: 2px solid #a79fff; outline-offset: 2px; }
+
+/* LIST-173: live Sidekick preview — bounded, text-only, session-lifetime. */
+.step-count { margin-left: 4px; color: #8f84ff; font-variant-numeric: tabular-nums; }
+.recent-steps { margin: 8px 0 0; padding-left: 22px; max-height: 180px; overflow-y: auto; }
+.recent-steps li { margin: 0 0 7px; color: #c6cddd; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.recent-steps .step-kind { color: #9be89b; font-weight: 700; }
+.recent-steps .step-url { color: #7f889d; }
+.recent-steps .empty-step { color: #7f889d; font-style: italic; list-style: none; margin-left: -20px; }
+
+.popout { width: 100%; margin-top: 8px; }

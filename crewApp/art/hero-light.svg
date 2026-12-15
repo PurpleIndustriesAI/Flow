@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" role="img" aria-label="A recorded event timeline compiling into a List, a flow.json and a HAR archive">
+  <rect width="800" height="250" fill="#f7f4fd"/>
+
+  <circle cx="62" cy="60" r="7" fill="#dc2626"/>
+  <text x="80" y="65" font-family="system-ui, sans-serif" font-size="13" fill="#5b4b8a">recording</text>
+  <text x="740" y="65" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" fill="#7c6ba8">one local timeline</text>
+
+  <line x1="62" y1="112" x2="500" y2="112" stroke="#d6ccee" stroke-width="2"/>
+  <g fill="#7c3aed">
+    <rect x="62" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="96" y="100" width="3" height="24" rx="1.5"/>
+    <rect x="124" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="150" y="96" width="3" height="32" rx="1.5"/>
+    <rect x="186" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="212" y="100" width="3" height="24" rx="1.5"/>
+    <rect x="248" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="272" y="96" width="3" height="32" rx="1.5"/>
+    <rect x="308" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="336" y="100" width="3" height="24" rx="1.5"/>
+    <rect x="368" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="398" y="96" width="3" height="32" rx="1.5"/>
+    <rect x="432" y="104" width="3" height="16" rx="1.5"/>
+    <rect x="464" y="100" width="3" height="24" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#b9a9e0" stroke-width="1.5">
+    <rect x="140" y="140" width="34" height="24" rx="3"/>
+    <rect x="262" y="140" width="34" height="24" rx="3"/>
+    <rect x="388" y="140" width="34" height="24" rx="3"/>
+  </g>
+  <g fill="#ddd4f2">
+    <rect x="145" y="146" width="24" height="4" rx="2"/>
+    <rect x="267" y="146" width="24" height="4" rx="2"/>
+    <rect x="393" y="146" width="24" height="4" rx="2"/>
+  </g>
+
+  <path d="M516 112 h26 m-8 -6 l8 6 l-8 6" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="system-ui, sans-serif" font-size="12">
+    <rect x="562" y="70" width="178" height="38" rx="6" fill="#ffffff" stroke="#d6ccee" stroke-width="1"/>
+    <text x="578" y="94" fill="#2f2748">list.md</text>
+    <text x="724" y="94" text-anchor="end" fill="#7c6ba8">the human steps</text>
+
+    <rect x="562" y="118" width="178" height="38" rx="6" fill="#ffffff" stroke="#d6ccee" stroke-width="1"/>
+    <text x="578" y="142" fill="#2f2748">flow.json</text>
+    <text x="724" y="142" text-anchor="end" fill="#7c6ba8">what agents replay</text>
+
+    <rect x="562" y="166" width="178" height="38" rx="6" fill="#ffffff" stroke="#d6ccee" stroke-width="1"/>
+    <text x="578" y="190" fill="#2f2748">network.har</text>
+    <text x="724" y="190" text-anchor="end" fill="#7c6ba8">redacted traffic</text>
+  </g>
+
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#7c6ba8">
+    <text x="62" y="196">clicks</text>
+    <text x="150" y="196">typing</text>
+    <text x="248" y="196">windows</text>
+    <text x="368" y="196">requests</text>
+    <text x="62" y="226">nothing leaves this machine</text>
+  </g>
+</svg>

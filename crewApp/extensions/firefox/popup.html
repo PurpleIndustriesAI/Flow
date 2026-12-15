@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flow</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="popup-agent-chat.css">
+</head>
+<body>
+  <main>
+    <h1>Flow <small id="extensionVersion"></small></h1>
+    <p id="status" class="status">Checking status…</p>
+
+    <div id="capture-actions" class="actions capture-actions">
+      <button id="start">Start browser capture</button>
+      <button id="stop" class="secondary">Stop</button>
+    </div>
+
+    <!-- Primary pairing flow (LIST-007): asks the desktop app to approve
+         this extension; the token arrives over the pairing socket. -->
+    <div id="pair-section">
+      <button id="pair">Request pairing in Crew</button>
+      <p id="pair-status" class="pair-status"></p>
+      <a id="pairApproval" href="codexcrew://app/flow">Open pairing approval in Crew</a>
+    </div>
+
+    <details id="settings" class="settings-drawer">
+      <summary>Settings</summary>
+      <div class="settings-stack">
+        <!-- Manual fallback: direct bridge/token entry for advanced setups. -->
+        <section id="advanced" class="settings-section" aria-labelledby="connection-heading">
+          <h2 id="connection-heading">Connection</h2>
+          <label>
+            Desktop bridge
+            <input id="bridgeUrl" value="ws://127.0.0.1:32146/ws" spellcheck="false">
+          </label>
+
+          <label>
+            Pairing token
+            <input id="bridgeToken" type="password" autocomplete="off" placeholder="Copy from desktop app">
+          </label>
+        </section>
+
+        <section id="privacy" class="settings-section" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Privacy</h2>
+          <div class="privacy-options">
+            <label class="check"><input id="captureRequestBodies" type="checkbox"> Capture request bodies (redacted)</label>
+            <label class="check danger"><input id="captureResponseBodies" type="checkbox"> Unsafe request bodies: store verbatim (Firefox cannot capture response bodies)</label>
+            <label class="check"><input id="captureFieldValues" type="checkbox"> Capture non-password field values</label>
+          </div>
+        </section>
+
+        <section id="crew-control" class="settings-section" aria-labelledby="crew-control-heading">
+          <h2 id="crew-control-heading">Crew control</h2>
+          <p class="warning">Allow Crew tasks to read and operate this browser. Site restrictions and sensitive action confirmations still apply.</p>
+          <label for="crewControlDuration">Access duration</label>
+          <select id="crewControlDuration">
+            <option value="3">3 hours</option>
+            <option value="6">6 hours</option>
+            <option value="12">12 hours</option>
+            <option value="permanent">Permanent, until revoked</option>
+          </select>
+          <div class="actions">
+            <button id="crewControlGrant" type="button">Grant access</button>
+            <button id="crewControlRevoke" class="secondary" type="button" disabled>Revoke access</button>
+          </div>
+          <p id="crewControlStatus" class="warning" role="status">Reading access status.</p>
+        </section>
+
+        <section id="crewChatSettings" class="settings-section">
+          <h2>Crew chat</h2>
+          <label for="crewChatAddress">Local Crew address</label>
+          <input id="crewChatAddress" type="url" value="http://127.0.0.1:5486" spellcheck="false">
+          <p class="warning">Providers, models, and account access are managed in Crew.</p>
+        </section>
+      </div>
+    </details>
+
+    <p id="error" class="error" aria-live="polite"></p>
+
+    <section id="crewChat" class="popup-chat">
+      <h2>Flow chat</h2>
+      <p>Use any provider and model available to you in Crew.</p>
+      <button id="crewChatOpen" type="button">Open Flow in Crew</button>
+      <p class="warning">Your browser access duration applies to Flow commands from Crew chats.</p>
+    </section>
+  </main>
+  <script src="controlAccess.js"></script>
+  <script src="popup.js"></script>
+  <script src="controlAccessUi.js"></script>
+  <script src="crewChatUi.js"></script>
+</body>
+</html>
